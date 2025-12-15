@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DON ROCK // THE PROTOCOL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500&family=Syne:wght@400;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- CORE SYSTEM --- */
+        :root {
+            --bg: #050505;
+            --surface: #111;
+            --white: #e0e0e0;
+            --gold: #D4AF37;
+            --red: #D32F2F;
+            --font-display: 'Syne', sans-serif;
+            --font-mono: 'Oswald', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--white);
+            font-family: var(--font-display);
+            overflow-x: hidden;
+            line-height: 1.4;
+        }
+
+        /* --- FILM GRAIN TEXTURE --- */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.05;
+            background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1,
+        h2,
+        h3 {
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.9;
+            font-weight: 800;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .highlight {
+            color: var(--gold);
+        }
+
+        .strike {
+            text-decoration: line-through;
+            color: #555;
+        }
+
+        .value-stack {
+            font-family: var(--font-mono);
+            letter-spacing: 1px;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+
+        /* --- LAYOUTS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+            border-bottom: 1px solid #222;
+            position: relative;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            /* PLACEHOLDER: Replace this URL with your best "Mood" shot */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1554048612-387768052bf7?q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* URGENCY BAR */
+        .urgency-bar {
+            background: var(--red);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-family: var(--font-mono);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            top: 0;
+        }
+
+        /* --- PORTFOLIO STRIP --- */
+        .portfolio-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            height: 350px;
+        }
+
+        .portfolio-strip img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(120%);
+            transition: filter 0.5s;
+        }
+
+        .portfolio-strip img:hover {
+            filter: grayscale(0%) contrast(100%);
+        }
+
+        /* --- PRICING GRID --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid #333;
+            padding: 40px;
+            position: relative;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--white);
+        }
+
+        .card.featured {
+            border: 2px solid var(--gold);
+            background: #0f0f0f;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: #000;
+            padding: 5px 15px;
+            font-family: var(--font-mono);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .price {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 20px 0;
+            color: var(--white);
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+            flex-grow: 1;
+        }
+
+        .features li {
+            margin-bottom: 15px;
+            font-family: var(--font-mono);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ccc;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: var(--gold);
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-family: var(--font-mono);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .btn-gold:hover {
+            background: #fff;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #555;
+            color: #fff;
+        }
+
+        .btn-outline:hover {
+            border-color: #fff;
+            background: #fff;
+            color: #000;
+        }
+
+        /* --- LEAD MAGNET (DOWNSELL) --- */
+        .magnet-section {
+            background: #0f0f0f;
+            display: flex;
+            flex-wrap: wrap;
+            border-top: 1px solid #333;
+        }
+
+        .magnet-content {
+            flex: 1;
+            padding: 80px;
+            min-width: 400px;
+        }
+
+        .magnet-image {
+            flex: 1;
+            min-height: 500px;
+            background: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000');
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 0;
+            margin-top: 30px;
+        }
+
+        .form-row input {
+            flex: 1;
+            padding: 20px;
+            background: #222;
+            border: 1px solid #333;
+            color: #fff;
+            font-family: var(--font-mono);
+        }
+
+        .form-row button {
+            width: auto;
+            padding: 0 40px;
+        }
+
+        @media(max-width: 768px) {
+            .portfolio-strip {
+                grid-template-columns: 1fr 1fr;
+                height: auto;
+            }
+
+            .portfolio-strip img {
+                height: 200px;
+            }
+
+            .magnet-content {
+                padding: 40px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="noise-overlay"></div>
+
+    <div class="urgency-bar">
+        ⚠️ 4 "Maverick" Sessions Remaining for December
+    </div>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">
+                Stop Being <br><span class="highlight">Ignored.</span>
+            </h1>
+            <p style="font-size: 1.5rem; max-width: 600px; margin-top: 20px; color: #ccc;">
+                In 2025, your image is your currency. <br>
+                Mediocre headshots are costing you deals. <br>
+                Fix it in 30 minutes.
+            </p>
+            <br>
+            <a href="#offers" class="btn-gold" style="display:inline-block; width:auto; padding: 20px 40px;">View The 3
+                Offers</a>
+        </div>
+    </section>
+
+    <div class="portfolio-strip">
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=1000&auto=format&fit=crop"
+            alt="Don Rock Work">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop"
+            alt="Don Rock Work">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1000&auto=format&fit=crop"
+            alt="Don Rock Work">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1000&auto=format&fit=crop"
+            alt="Don Rock Work">
+    </div>
+
+    <section class="section" id="offers">
+        <div class="container">
+            <h2 class="section-title">The 2025 Protocols</h2>
+            <div class="pricing-grid">
+
+                <div class="card featured">
+                    <div class="card-badge">MOST POPULAR</div>
+                    <h3>The Maverick</h3>
+                    <p class="value-stack">THE "NO BRAINER" INTRO</p>
+                    <div class="price">$99 <span>/ session</span></div>
+                    <ul class="features">
+                        <li>30 Mins Studio Intensity</li>
+                        <li>1 Killer Look (Outfit)</li>
+                        <li>Director-Level Posing</li>
+                        <li><span class="strike">$250 Value</span></li>
+                    </ul>
+                    <a href="mailto:booking@donrockphoto.com?subject=Maverick Session" class="btn btn-gold">CLAIM SPOT
+                        ($99)</a>
+                </div>
+
+                <div class="card">
+                    <h3>The Executive</h3>
+                    <p class="value-stack">FOR THE PROFESSIONAL</p>
+                    <div class="price">$450 <span>/ session</span></div>
+                    <ul class="features">
+                        <li>90 Mins Deep Dive</li>
+                        <li>2 Distinct Looks</li>
+                        <li>Advanced Lighting</li>
+                        <li>Detailed Retouching</li>
+                    </ul>
+                    <a href="mailto:booking@donrockphoto.com?subject=Executive Session" class="btn btn-outline">BOOK
+                        EXECUTIVE</a>
+                </div>
+
+                <div class="card">
+                    <h3>The Icon</h3>
+                    <p class="value-stack">FULL BRAND OVERHAUL</p>
+                    <div class="price">$745 <span>/ full exp.</span></div>
+                    <ul class="features">
+                        <li>2 Hours Unrestricted</li>
+                        <li>Unlimited Looks</li>
+                        <li>Creative Concepting</li>
+                        <li>Magazine Retouching</li>
+                    </ul>
+                    <a href="mailto:booking@donrockphoto.com?subject=Icon Session" class="btn btn-outline">BOOK ICON</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="magnet-section">
+        <div class="magnet-content">
+            <p class="value-stack" style="color: var(--gold);">Not ready to book?</p>
+            <h2 style="font-size: 3rem; margin-bottom: 20px;">Download the "Camera Ready" Checklist.</h2>
+            <p style="color: #ccc; margin-bottom: 30px;">
+                I give this to my $745 clients before they step into the studio. It covers the 5 wardrobe mistakes that
+                ruin headshots and the 3 colors you must avoid.
+            </p>
+
+            <form action="#" method="POST">
+                <div class="form-row">
+                    <input type="email" placeholder="Enter your email address..." required>
+                    <button type="submit" class="btn btn-gold">Send It To Me</button>
+                </div>
+                <p style="font-size: 0.8rem; color: #555; margin-top: 15px;">*Sent instantly. No spam.</p>
+            </form>
+        </div>
+        <div class="magnet-image"></div>
+    </section>
+
+    <footer
+        style="padding: 40px; text-align: center; border-top: 1px solid #222; font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase;">
+        &copy; 2025 DON ROCK PHOTO // BOSTON, MA
+    </footer>
+
+</body>
+
+</html>
